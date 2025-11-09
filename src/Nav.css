@@ -1,0 +1,66 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 60;
+  background: linear-gradient(90deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  background-color: rgba(255, 255, 255, 0.8);
+
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+.brand {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  font-size: 1.1rem;
+}
+.links {
+  display: flex;
+  gap: 20px;
+}
+.links a {
+  color: #eef6ff;
+  text-decoration: none;
+  font-weight: 500;
+}
+.menu-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+/* mobile */
+@media (max-width: 768px) {
+  .links { 
+    position: absolute;
+    right: 16px;
+    top: 64px;
+    background: rgba(0,0,0,0.7);
+    flex-direction: column;
+    padding: 12px;
+    border-radius: 8px;
+    transform-origin: top right;
+    transition: transform .2s ease, opacity .2s ease;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(.98);
+  }
+  .links.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+  }
+  .menu-btn { display: block; }
+}
